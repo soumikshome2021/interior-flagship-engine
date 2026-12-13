@@ -1,1 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interior Flagship System Estimator by SS</title>
+  <style>
+    :root {
+      --bg: #0B0B0D;
+      --card: #141418;
+      --accent: #C9A96E;
+      --text: #F4F4F6;
+      --muted: #9A9AA6;
+      --border: #26262C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    #quote-id-badge {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
 
+  <!-- BLOCK 1: STUDIO HEADER -->
+  <header id="studio-header" class="card">
+    <h1 id="studio-title">Studio Name</h1>
+    <p id="studio-city" style="color: var(--muted); font-size: 13px;">City</p>
+    <span id="quote-id-badge">QUOTE ID</span>
+  </header>
+
+    <!-- BLOCK 2: 5-SECOND STUDIO-BRAND MIRROR BAR -->
+  <style>
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-label { display: block; font-size: 11px; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.6px; }
+    .field { width: 100%; background: #0E0E12; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 14px; outline: none; }
+    .field:focus { border-color: var(--accent); }
+    .btn-gold { width: 100%; background: var(--accent); color: #0B0B0D; border: none; border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; display: block; margin-top: 10px; }
+    .btn-outline { width: 100%; background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 10px; padding: 11px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; display: block; margin-top: 8px; }
+    details summary { list-style: none; cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+
+  <details id="mirror-bar" class="card">
+    <summary>⚡ Studio Founder Mode: 5-Sec Live Brand Preview <span>+</span></summary>
+    <div style="margin-top: 10px;">
+      <label class="field-label">Studio Name</label>
+      <input id="mirror-name" class="field" type="text" placeholder="e.g. Studio Aurelia Interiors" />
+
+      <div class="grid-2">
+        <div>
+          <label class="field-label">City</label>
+          <input id="mirror-city" class="field" type="text" placeholder="e.g. Kolkata" />
+        </div>
+        <div>
+          <label class="field-label">Site-Visit Fee (₹)</label>
+          <input id="mirror-fee" class="field" type="number" placeholder="1500" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label class="field-label">UPI ID</label>
+          <input id="mirror-upi" class="field" type="text" placeholder="studio@upi" />
+        </div>
+        <div>
+          <label class="field-label">WhatsApp (91...)</label>
+          <input id="mirror-wa" class="field" type="tel" placeholder="919800000000" />
+        </div>
+      </div>
+
+      <button id="apply-mirror-btn" class="btn-gold" type="button">Apply Studio Brand Live</button>
+      <button id="copy-mirror-url-btn" class="btn-outline" type="button">Copy Personalized Client Link</button>
+    </div>
+  </details>
+
+    <!-- BLOCK 3: INTERACTIVE ESTIMATOR INPUTS -->
+  <style>
+    .section-title { font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-weight: 700; }
+    .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .scope-item { display: flex; align-items: center; gap: 8px; background: #0E0E12; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 13px; cursor: pointer; }
+    .scope-item input { accent-color: var(--accent); width: 16px; height: 16px; }
+  </style>
+
+  <section id="estimator-inputs" class="card">
+    <div class="section-title">1. Property & Specification</div>
+
+    <div class="grid-2">
+      <div>
+        <label class="field-label">Property Type</label>
+        <select id="property-type" class="field">
+          <option value="1BHK">1 BHK Residence</option>
+          <option value="2BHK" selected>2 BHK Residence</option>
+          <option value="3BHK">3 BHK Residence</option>
+          <option value="VILLA">4 BHK / Villa</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Carpet Area (Sq.Ft)</label>
+        <input id="sqft-input" class="field" type="number" value="950" min="300" max="6000" />
+      </div>
+    </div>
+
+    <label class="field-label">Modular Kitchen Layout</label>
+    <select id="kitchen-layout" class="field">
+      <option value="straight">Straight Kitchen (10 ft)</option>
+      <option value="lshape" selected>L-Shape Kitchen (14 ft)</option>
+      <option value="parallel">Parallel Kitchen (16 ft)</option>
+      <option value="ushape">U-Shape Kitchen (20 ft)</option>
+    </select>
+
+    <label class="field-label">Material & Finish Tier</label>
+    <select id="finish-tier" class="field">
+      <option value="essential">Essential (BWP Ply + Matte Laminate)</option>
+      <option value="premium" selected>Premium (HDHMR + Acrylic + Hettich)</option>
+      <option value="luxury">Luxury (Marine Ply + PU / Veneer + Hafele)</option>
+    </select>
+
+    <div class="section-title" style="margin-top: 16px;">2. Select Interior Scope</div>
+    <div class="scope-grid">
+      <label class="scope-item"><input type="checkbox" class="scope-check" data-scope="kitchen" checked /> Modular Kitchen</label>
+      <label class="scope-item"><input type="checkbox" class="scope-check" data-scope="wardrobe" checked /> Wardrobes</label>
+      <label class="scope-item"><input type="checkbox" class="scope-check" data-scope="falseCeiling" checked /> False Ceiling</label>
+      <label class="scope-item"><input type="checkbox" class="scope-check" data-scope="tvUnit" checked /> TV & Console</label>
+      <label class="scope-item"><input type="checkbox" class="scope-check" data-scope="paintLighting" checked /> Paint & Lights</label>
+      <label class="scope-item"><input type="checkbox" class="scope-check" data-scope="poojaUnit" checked /> Pooja Unit</label>
+      <label class="scope-item"><input type="checkbox" class="scope-check" data-scope="bathroom" checked /> Bathroom (02)</label>
+    </div>
+  </section>
+
+    <!-- SECTION 4: GOLD & RED FLAGSHIP ESTIMATE CARD -->
+  <style>
+    .estimate-card {
+      background: linear-gradient(155deg, #2D070C 0%, #140406 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(143, 20, 34, 0.28);
+    }
+    .estimate-kicker {
+      font-size: 11px;
+      color: #E7C98B;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 700;
+    }
+    #estimate-range {
+      font-size: 27px;
+      font-weight: 800;
+      color: #F2D492;
+      margin: 6px 0 8px;
+      letter-spacing: 0.3px;
+    }
+    #qualification-badge {
+      display: inline-flex;
+      background: rgba(168, 22, 38, 0.35);
+      border: 1px solid rgba(201, 169, 110, 0.55);
+      color: #F8E3B4;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    #line-items-list {
+      border-top: 1px solid rgba(201, 169, 110, 0.25);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.25);
+      padding: 10px 0;
+      margin-bottom: 14px;
+    }
+    .line-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      color: #F4ECE1;
+    }
+    .line-row span:last-child {
+      color: #E7C98B;
+      font-weight: 600;
+    }
+    .btn-wa-gold {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #DFBC78 0%, #B88E44 100%);
+      color: #140406;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .btn-upi-red {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #9E1424 0%, #6D0A16 100%);
+      color: #F9E5B8;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-pdf-clean {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: transparent;
+      color: #E7C98B;
+      border: 1px solid rgba(201, 169, 110, 0.5);
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    #architect-signature {
+      text-align: center;
+      padding: 12px 8px 20px;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #C9A96E;
+      font-weight: 700;
+    }
+    @media print {
+      body { background: #FFFFFF; color: #111111; max-width: 100%; }
+      #mirror-bar, #estimator-inputs, .client-inputs-wrap, #wa-slip-btn, #upi-pay-btn, #pdf-print-btn { display: none !important; }
+      .card, .estimate-card { background: #FFFFFF; color: #111111; border: 1.5px solid #9E1424; box-shadow: none; }
+      #estimate-range, .line-row span:last-child, #architect-signature { color: #8F1422; }
+      .line-row { color: #111111; }
+    }
+  </style>
+
+  <section id="quote-output" class="estimate-card">
+    <div class="estimate-kicker">Estimated Turnkey Investment</div>
+    <div id="estimate-range">₹0 – ₹0</div>
+    <div id="qualification-badge">Calculating project scope...</div>
+
+    <div id="line-items-list"></div>
+
+    <div class="grid-2 client-inputs-wrap">
+      <div>
+        <label class="field-label">Your Name</label>
+        <input id="client-name" class="field" type="text" placeholder="Homeowner Name" />
+      </div>
+      <div>
+        <label class="field-label">Project Location</label>
+        <input id="client-city" class="field" type="text" placeholder="Area / City" />
+      </div>
+    </div>
+
+    <a id="wa-slip-btn" class="btn-wa-gold" href="#" target="_blank">WhatsApp Interior Quotation</a>
+    <a id="upi-pay-btn" class="btn-upi-red" href="#">First Token Price • ID</a>
+    <button id="pdf-print-btn" class="btn-pdf-clean" type="button">Download Branded PDF Estimate</button>
+  </section>
+
+  <div id="architect-signature">SS Digital System Studio</div>
+
+
+
+
+  <script src="rules.js"></script>
+  <script src="engine.js"></script>
+    <script>
+    const CURRENT_QUOTE_ID = generateQuoteId();
+    syncStudioFromURL();
+
+    const els = {
+      studioTitle: document.getElementById("studio-title"),
+      studioCity: document.getElementById("studio-city"),
+      quoteBadge: document.getElementById("quote-id-badge"),
+      mirrorBar: document.getElementById("mirror-bar"),
+      mirrorName: document.getElementById("mirror-name"),
+      mirrorCity: document.getElementById("mirror-city"),
+      mirrorFee: document.getElementById("mirror-fee"),
+      mirrorUpi: document.getElementById("mirror-upi"),
+      mirrorWa: document.getElementById("mirror-wa"),
+      applyMirrorBtn: document.getElementById("apply-mirror-btn"),
+      copyMirrorBtn: document.getElementById("copy-mirror-url-btn"),
+      propertyType: document.getElementById("property-type"),
+      sqftInput: document.getElementById("sqft-input"),
+      kitchenLayout: document.getElementById("kitchen-layout"),
+      finishTier: document.getElementById("finish-tier"),
+      scopeChecks: document.querySelectorAll(".scope-check"),
+      estimateRange: document.getElementById("estimate-range"),
+      qualificationBadge: document.getElementById("qualification-badge"),
+      lineItemsList: document.getElementById("line-items-list"),
+      clientName: document.getElementById("client-name"),
+      clientCity: document.getElementById("client-city"),
+      waSlipBtn: document.getElementById("wa-slip-btn"),
+      upiPayBtn: document.getElementById("upi-pay-btn"),
+      pdfPrintBtn: document.getElementById("pdf-print-btn")
+    };
+
+    function syncMirrorInputs() {
+      els.mirrorName.value = ACTIVE_STUDIO.name;
+      els.mirrorCity.value = ACTIVE_STUDIO.city;
+      els.mirrorFee.value = ACTIVE_STUDIO.siteVisitFee;
+      els.mirrorUpi.value = ACTIVE_STUDIO.upiId;
+      els.mirrorWa.value = ACTIVE_STUDIO.whatsapp;
+    }
+
+    function getSelectedScopes() {
+      const scopes = {};
+      els.scopeChecks.forEach((chk) => {
+        scopes[chk.dataset.scope] = chk.checked;
+      });
+      return scopes;
+    }
+
+    function renderQuote() {
+      const quote = calculateInteriorQuote({
+        quoteId: CURRENT_QUOTE_ID,
+        propertyType: els.propertyType.value,
+        sqft: Number(els.sqftInput.value),
+        kitchenLayout: els.kitchenLayout.value,
+        finishTier: els.finishTier.value,
+        scopes: getSelectedScopes()
+      });
+
+      els.studioTitle.textContent = quote.studio.name;
+      els.studioCity.textContent = `${quote.studio.city} • ${quote.warranty}`;
+      els.quoteBadge.textContent = `QUOTE ID: ${quote.quoteId}`;
+      els.estimateRange.textContent = quote.formattedRange;
+      els.qualificationBadge.textContent = quote.qualificationBadge;
+
+      els.lineItemsList.innerHTML = quote.lineItems
+        .map((item) => `<div class="line-row"><span>${item.label}</span><span>${formatINR(item.amount)}</span></div>`)
+        .join("");
+
+      els.waSlipBtn.href = buildWhatsAppSlipLink(quote, els.clientName.value.trim(), els.clientCity.value.trim());
+      els.upiPayBtn.href = buildUpiPaymentLink(quote);
+      els.upiPayBtn.textContent = `First Token Price (${formatINR(quote.siteVisitFee)}) • ID: ${quote.quoteId}`;
+    }
+
+    els.propertyType.addEventListener("change", () => {
+      const prop = FLAGSHIP_RULES.properties[els.propertyType.value];
+      if (prop) els.sqftInput.value = prop.defaultSqft;
+      renderQuote();
+    });
+
+    [els.sqftInput, els.kitchenLayout, els.finishTier, els.clientName, els.clientCity].forEach((el) => {
+      el.addEventListener("input", renderQuote);
+      el.addEventListener("change", renderQuote);
+    });
+
+    els.scopeChecks.forEach((chk) => chk.addEventListener("change", renderQuote));
+
+    els.applyMirrorBtn.addEventListener("click", () => {
+      updateStudioMirror({
+        name: els.mirrorName.value,
+        city: els.mirrorCity.value,
+        siteVisitFee: els.mirrorFee.value,
+        upiId: els.mirrorUpi.value,
+        whatsapp: els.mirrorWa.value
+      });
+      els.mirrorBar.open = false;
+      renderQuote();
+    });
+
+    els.copyMirrorBtn.addEventListener("click", () => {
+      updateStudioMirror({
+        name: els.mirrorName.value,
+        city: els.mirrorCity.value,
+        siteVisitFee: els.mirrorFee.value,
+        upiId: els.mirrorUpi.value,
+        whatsapp: els.mirrorWa.value
+      });
+      renderQuote();
+      const shareUrl = buildMirrorShareURL();
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        els.copyMirrorBtn.textContent = "Client Preview Link Copied ✓";
+        setTimeout(() => { els.copyMirrorBtn.textContent = "Copy Personalized Client Link"; }, 2200);
+      });
+    });
+
+    els.pdfPrintBtn.addEventListener("click", () => window.print());
+
+    syncMirrorInputs();
+    renderQuote();
+  </script>
+
+</body>
+</html>
